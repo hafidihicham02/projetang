@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssociationHub</title>
+  <meta name="description" content="Free meeting and task manager for school associations" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%230f172a'/%3E%3Cpath d='M30 84V36h12l18 24 18-24h12v48H78V54L60 78 42 54v30H30z' fill='%23f8fafc'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <div>
+        <div class="brand">
+          <div class="brand-badge">A</div>
+          <div>
+            <h1>AssociationHub</h1>
+            <p>School association manager</p>
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <button class="nav-link active" data-section="dashboard">Dashboard</button>
+          <button class="nav-link" data-section="meetings">Meetings</button>
+          <button class="nav-link" data-section="tasks">Tasks</button>
+          <button class="nav-link" data-section="calendar">Calendar</button>
+          <button class="nav-link" data-section="members">Members</button>
+          <button class="nav-link" data-section="reports">Reports</button>
+          <button class="nav-link" data-section="settings">Settings</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="tip-card">
+          <strong>Free-first setup</strong>
+          <p>Everything runs in your browser with offline support and local storage.</p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar glass">
+        <div>
+          <p class="eyebrow">Association workspace</p>
+          <h2 id="orgTitle">Campus Innovation Club</h2>
+        </div>
+        <div class="topbar-actions">
+          <button id="notifyBtn" class="secondary-btn">Enable reminders</button>
+          <button id="themeBtn" class="secondary-btn">Toggle theme</button>
+          <button id="seedBtn" class="secondary-btn">Load sample data</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="page-section active">
+        <div class="hero glass">
+          <div>
+            <p class="eyebrow">Control center</p>
+            <h3>Run meetings, tasks, and committees in one place.</h3>
+            <p>Perfect for student clubs, NGOs, event teams, sports bureaus, or any school association that needs structure without paying for software.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-btn" data-jump="meetings">Plan a meeting</button>
+            <button class="secondary-btn" data-jump="tasks">Create a task</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="grid-2col">
+          <article class="card glass">
+            <div class="card-head">
+              <h3>Upcoming meetings</h3>
+              <span id="meetingCountBadge" class="badge">0</span>
+            </div>
+            <div id="upcomingMeetings" class="stack"></div>
+          </article>
+
+          <article class="card glass">
+            <div class="card-head">
+              <h3>Priority tasks</h3>
+              <span id="taskCountBadge" class="badge">0</span>
+            </div>
+            <div id="priorityTasks" class="stack"></div>
+          </article>
+        </div>
+
+        <div class="grid-2col">
+          <article class="card glass">
+            <div class="card-head">
+              <h3>Committee workload</h3>
+            </div>
+            <div id="committeeOverview" class="stack compact"></div>
+          </article>
+
+          <article class="card glass">
+            <div class="card-head">
+              <h3>Recent activity</h3>
+            </div>
+            <div id="activityFeed" class="stack compact"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="meetings" class="page-section">
+        <div class="grid-2col align-start">
+          <article class="card glass">
+            <div class="card-head">
+              <h3>New meeting</h3>
+            </div>
+            <form id="meetingForm" class="form-grid">
+              <label>
+                <span>Title</span>
+                <input required name="title" placeholder="Weekly bureau meeting" />
+              </label>
+              <label>
+                <span>Committee</span>
+                <input name="committee" placeholder="Events" />
+              </label>
+              <label>
+                <span>Date</span>
+                <input required type="date" name="date" />
+              </label>
+              <label>
+                <span>Time</span>
+                <input required type="time" name="time" />
+              </label>
+              <label>
+                <span>Location</span>
+                <input name="location" placeholder="Room B12 or Google Meet" />
+              </label>
+              <label>
+                <span>Type</span>
+                <select name="type">
+                  <option>Board</option>
+                  <option>Committee</option>
+                  <option>General Assembly</option>
+                  <option>Event Prep</option>
+                </select>
+              </label>
+              <label class="full-width">
+                <span>Agenda</span>
+                <textarea name="agenda" rows="5" placeholder="Budget review\nVolunteer planning\nPartnership outreach"></textarea>
+              </label>
+              <button type="submit" class="primary-btn full-width">Save meeting</button>
+            </form>
+          </article>
+
+          <article class="card glass">
+            <div class="card-head wrap">
+              <h3>Meeting schedule</h3>
+              <div class="filter-row">
+                <input id="meetingSearch" placeholder="Search meetings" />
+                <select id="meetingFilterType">
+                  <option value="all">All types</option>
+                  <option value="Board">Board</option>
+                  <option value="Committee">Committee</option>
+                  <option value="General Assembly">General Assembly</option>
+                  <option value="Event Prep">Event Prep</option>
+                </select>
+              </div>
+            </div>
+            <div id="meetingList" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="tasks" class="page-section">
+        <div class="grid-2col align-start">
+          <article class="card glass">
+            <div class="card-head">
+              <h3>New task</h3>
+            </div>
+            <form id="taskForm" class="form-grid">
+              <label>
+                <span>Task title</span>
+                <input required name="title" placeholder="Design sponsor deck" />
+              </label>
+              <label>
+                <span>Assignee</span>
+                <select name="assignee" id="assigneeSelect"></select>
+              </label>
+              <label>
+                <span>Committee</span>
+                <input name="committee" placeholder="Communication" />
+              </label>
+              <label>
+                <span>Due date</span>
+                <input required type="date" name="dueDate" />
+              </label>
+              <label>
+                <span>Priority</span>
+                <select name="priority">
+                  <option>Low</option>
+                  <option selected>Medium</option>
+                  <option>High</option>
+                  <option>Critical</option>
+                </select>
+              </label>
+              <label>
+                <span>Status</span>
+                <select name="status">
+                  <option>To Do</option>
+                  <option>Doing</option>
+                  <option>Blocked</option>
+                  <option>Done</option>
+                </select>
+              </label>
+              <label class="full-width">
+                <span>Description</span>
+                <textarea name="description" rows="4" placeholder="Add notes, deliverables, links, or risks"></textarea>
+              </label>
+              <button type="submit" class="primary-btn full-width">Save task</button>
+            </form>
+          </article>
+
+          <article class="card glass">
+            <div class="card-head wrap">
+              <h3>Task board</h3>
+              <div class="filter-row">
+                <input id="taskSearch" placeholder="Search tasks" />
+                <select id="taskFilterStatus">
+                  <option value="all">All status</option>
+                  <option value="To Do">To Do</option>
+                  <option value="Doing">Doing</option>
+                  <option value="Blocked">Blocked</option>
+                  <option value="Done">Done</option>
+                </select>
+              </div>
+            </div>
+            <div class="kanban-grid" id="kanbanBoard"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="calendar" class="page-section">
+        <article class="card glass">
+          <div class="card-head wrap">
+            <div>
+              <h3>Calendar</h3>
+              <p class="subtle">Meetings and due dates in one monthly view</p>
+            </div>
+            <div class="calendar-controls">
+              <button id="prevMonth" class="secondary-btn">Previous</button>
+              <strong id="calendarLabel"></strong>
+              <button id="nextMonth" class="secondary-btn">Next</button>
+            </div>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </article>
+      </section>
+
+      <section id="members" class="page-section">
+        <div class="grid-2col align-start">
+          <article class="card glass">
+            <div class="card-head">
+              <h3>Add member</h3>
+            </div>
+            <form id="memberForm" class="form-grid">
+              <label>
+                <span>Name</span>
+                <input required name="name" placeholder="Amina El Idrissi" />
+              </label>
+              <label>
+                <span>Role</span>
+                <input name="role" placeholder="President" />
+              </label>
+              <label>
+                <span>Committee</span>
+                <input name="committee" placeholder="Executive Board" />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="name@example.com" />
+              </label>
+              <button type="submit" class="primary-btn full-width">Save member</button>
+            </form>
+          </article>
+
+          <article class="card glass">
+            <div class="card-head wrap">
+              <h3>Member directory</h3>
+              <input id="memberSearch" placeholder="Search members" />
+            </div>
+            <div id="memberList" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="reports" class="page-section">
+        <div class="grid-2col">
+          <article class="card glass">
+            <div class="card-head">
+              <h3>Backups and exports</h3>
+            </div>
+            <div class="stack">
+              <button id="exportJsonBtn" class="primary-btn">Export full workspace (.json)</button>
+              <button id="exportCsvBtn" class="secondary-btn">Export tasks (.csv)</button>
+              <label class="upload-box">
+                <span>Import workspace backup</span>
+                <input id="importJsonInput" type="file" accept="application/json" />
+              </label>
+            </div>
+          </article>
+
+          <article class="card glass">
+            <div class="card-head">
+              <h3>Smart suggestions</h3>
+            </div>
+            <div id="insightsList" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="settings" class="page-section">
+        <article class="card glass">
+          <div class="card-head">
+            <h3>Workspace settings</h3>
+          </div>
+          <form id="settingsForm" class="form-grid">
+            <label>
+              <span>Association name</span>
+              <input name="orgName" placeholder="Campus Innovation Club" />
+            </label>
+            <label>
+              <span>Default meeting duration</span>
+              <select name="meetingDuration">
+                <option>45 min</option>
+                <option selected>60 min</option>
+                <option>90 min</option>
+                <option>120 min</option>
+              </select>
+            </label>
+            <label>
+              <span>School year</span>
+              <input name="schoolYear" placeholder="2025-2026" />
+            </label>
+            <label>
+              <span>Primary goal</span>
+              <input name="goal" placeholder="Run 4 flagship events this year" />
+            </label>
+            <button type="submit" class="primary-btn">Save settings</button>
+          </form>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
